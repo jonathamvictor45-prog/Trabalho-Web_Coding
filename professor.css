@@ -1,0 +1,622 @@
+/* =========================================================
+   My Nassau Academy — páginas do professor
+   (professor, turma e presenca)
+   Carregue DEPOIS do style.css e do painel.css.
+   ========================================================= */
+
+/* ---------- botões pequenos ---------- */
+.btn-sm {
+  padding: 15px 36px;
+  border: 0;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+.btn-dark.btn-auto {
+  width: auto;
+  height: 48px;
+  padding: 0 28px;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+.btn-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: underline;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- cards das turmas ---------- */
+.turmas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px;
+}
+.card__stats {
+  display: flex;
+  gap: 44px;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mini__label {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: var(--ink-muted);
+}
+.mini__valor {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* ---------- abas Notas | Presença ---------- */
+.abas {
+  display: flex;
+}
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border: 1px solid var(--champ);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--cream-muted);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.aba + .aba {
+  margin-left: -1px;
+}
+.aba:hover {
+  color: var(--cream);
+}
+.aba svg {
+  width: 16px;
+  height: 16px;
+}
+.aba--ativa,
+.aba--ativa:hover {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+/* ---------- grade de alunos e notas ---------- */
+.grade-card {
+  width: 1040px;
+  max-width: 100%;
+  padding: 20px 40px 24px;
+  background: var(--parch);
+  border: 1px solid var(--champ);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+.grade-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 6px 0 14px;
+}
+.grade-topo p {
+  margin: 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  background: var(--field);
+  border: 1px solid var(--fline);
+  border-radius: 2px;
+  color: var(--ph);
+}
+.busca:focus-within {
+  border-color: var(--ink);
+}
+.busca svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.busca input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--ink);
+}
+.busca input::placeholder {
+  color: var(--ph);
+  opacity: 1;
+}
+
+.grade-rolagem {
+  max-height: 330px;
+  overflow: auto;
+}
+.tabela--grade {
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.tabela--grade th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--parch);
+}
+.tabela--grade td {
+  padding: 9px 0;
+}
+.tabela--grade .centro {
+  text-align: center;
+}
+.aluno-nome {
+  display: block;
+  font-weight: 500;
+}
+.aluno-mat {
+  display: block;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+.nota-input {
+  width: 76px;
+  height: 38px;
+  text-align: center;
+  background: var(--field);
+  border: 1px solid var(--fline);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.nota-input:focus {
+  outline: 0;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(27, 34, 54, 0.1);
+}
+.nota-input[aria-invalid="true"] {
+  border-color: #a64b4b;
+  background: #fbeeee;
+}
+.media-valor {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 19px;
+}
+.nota--baixa,
+.faltas--alerta {
+  color: #a64b4b;
+}
+.faltas--alerta {
+  font-weight: 600;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  width: 1040px;
+  max-width: 100%;
+}
+.acoes__dica {
+  margin: 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--cream-muted);
+}
+.acoes__dica--erro {
+  color: #e8a5a5;
+}
+.acoes__dica--ok {
+  color: #a9d3b3;
+}
+
+/* ---------- presença: calendário + chamada ---------- */
+.presenca-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  max-width: 1040px;
+}
+.calendario,
+.chamada {
+  padding: 28px;
+  background: var(--parch);
+  border: 1px solid var(--champ);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+.calendario {
+  width: 420px;
+  max-width: 100%;
+}
+.chamada {
+  width: 580px;
+  max-width: 100%;
+}
+
+.cal-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cal-topo h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+.cal-nav {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fline);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.cal-nav:hover {
+  background: var(--field);
+  border-color: var(--ink);
+}
+.cal-nav svg {
+  width: 18px;
+  height: 18px;
+}
+.cal-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+}
+.cal-semana {
+  margin-bottom: 4px;
+}
+.cal-semana span {
+  padding: 6px 0;
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--ink-muted);
+}
+.dia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 19px;
+  color: var(--ink-muted);
+}
+.dia--vazio {
+  visibility: hidden;
+}
+.dia--hoje {
+  box-shadow: inset 0 0 0 1px var(--ink-muted);
+}
+.dia--aula {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.dia--aula:hover {
+  background: var(--field);
+}
+.dia--aula::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border: 1px solid #b08d3c;
+  border-radius: 50%;
+}
+.dia--registrada::after {
+  background: #b08d3c;
+}
+.dia--sel,
+.dia--sel:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.dia--sel::after {
+  border-color: var(--cream);
+}
+.dia--sel.dia--registrada::after {
+  background: var(--cream);
+}
+.cal-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pline);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+.cal-legenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-legenda i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #b08d3c;
+  border-radius: 50%;
+}
+.cal-legenda i.cheio {
+  background: #b08d3c;
+}
+
+.chamada__rotulo {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--ink-muted);
+}
+.chamada__data {
+  margin: 6px 0 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 22px;
+}
+.chamada__vazio {
+  margin: 24px 0;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-muted);
+}
+.chamada__aviso {
+  margin: 0 0 8px;
+  font-style: italic;
+  font-size: 16px;
+  color: #a64b4b;
+}
+.chamada__lista {
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.aluno-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--pline);
+}
+.aluno-linha:last-child {
+  border-bottom: 0;
+}
+.seg {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.seg__btn {
+  padding: 8px 14px;
+  border: 1px solid var(--fline);
+  background: transparent;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.seg__btn + .seg__btn {
+  margin-left: -1px;
+}
+.seg__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.seg__btn--presente[aria-pressed="true"] {
+  background: #3f6b4b;
+  border-color: #3f6b4b;
+  color: var(--cream);
+}
+.seg__btn--falta[aria-pressed="true"] {
+  background: #9a3f3f;
+  border-color: #9a3f3f;
+  color: var(--cream);
+}
+.chamada__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pline);
+}
+.chamada__resumo {
+  margin: 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+.chamada__status {
+  min-height: 1.2em;
+  margin: 10px 0 0;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 720px) {
+  .grade-card {
+    padding: 16px 20px 20px;
+  }
+  .aba {
+    padding: 12px 20px;
+  }
+  .calendario,
+  .chamada {
+    padding: 20px;
+  }
+  .acoes {
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (max-width: 480px) {
+  .aluno-linha {
+    flex-wrap: wrap;
+  }
+  .dia {
+    font-size: 17px;
+  }
+}
+
+/* cor + texto: a informação não depende só da cor (WCAG 1.4.1) */
+.nota--baixa::after {
+  content: " (abaixo de 6)";
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+}
+.faltas--alerta::after {
+  content: " (atenção)";
+  font-size: 16px;
+}
+.acoes__dica,
+.chamada__status {
+  font-size: 18px;
+}
+
+/* ---------- CRUD de alunos ---------- */
+.sub-titulo {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+}
+.form-aluno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 12px 0 8px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 190px;
+  max-width: 100%;
+}
+.campo--larga {
+  flex: 1;
+  min-width: 220px;
+  width: auto;
+}
+.campo label {
+  font-weight: 600;
+  font-size: 16px;
+}
+.campo input {
+  height: 44px;
+  padding: 0 12px;
+  background: var(--field);
+  border: 1px solid var(--ink-muted);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--ink);
+}
+.campo input:focus,
+.nome-input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.nome-input {
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+  padding: 0 10px;
+}
+.btn-acao {
+  padding: 8px 14px;
+  margin: 2px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn-acao:hover {
+  background: var(--field);
+}
+.btn-acao--perigo {
+  border-color: #8f3a3a;
+  color: #8f3a3a;
+}
+.btn-acao:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

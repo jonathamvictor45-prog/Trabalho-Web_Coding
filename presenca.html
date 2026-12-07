@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presença · My Nassau Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="painel.css" />
+    <link rel="stylesheet" href="professor.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Professor · Presença (calendário) -->
+    <div class="screen page">
+      <header class="topbar">
+        <div class="topbar__logo">
+          <img src="brasao.svg" alt="Brasão da My Nassau Academy" />
+          <span class="brand-title">MY NASSAU ACADEMY</span>
+        </div>
+        <div class="topbar__user">
+          <span class="user">
+            <span class="user__avatar">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="user__nome" data-professor>Nome do Professor</span>
+          </span>
+          <a class="sair" href="index.html">
+            SAIR
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <a class="crumb" href="professor.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        Voltar às turmas
+      </a>
+
+      <main id="conteudo" class="painel painel--compacto">
+        <div class="heading">
+          <h1 id="titulo">Disciplina</h1>
+          <svg
+            class="ornament"
+            width="200"
+            height="10"
+            viewBox="0 0 200 10"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 5H86M114 5H200"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+            <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor" />
+          </svg>
+          <p id="subtitulo">Turma</p>
+        </div>
+
+        <nav class="abas" aria-label="Seções da turma">
+          <a class="aba" href="turma.html" id="aba-notas">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+            NOTAS
+          </a>
+          <a class="aba aba--ativa" href="presenca.html" id="aba-presenca" aria-current="page">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+            </svg>
+            PRESENÇA
+          </a>
+          <a class="aba" href="alunos.html" id="aba-alunos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            ALUNOS
+          </a>
+        </nav>
+
+        <div class="presenca-grid">
+          <!-- calendário -->
+          <section class="calendario" aria-label="Calendário de aulas">
+            <div class="cal-topo">
+              <button class="cal-nav" type="button" id="mes-anterior" aria-label="Mês anterior">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <h2 id="mes-titulo" aria-live="polite">Mês</h2>
+              <button class="cal-nav" type="button" id="mes-proximo" aria-label="Próximo mês">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="cal-grade cal-semana" aria-hidden="true">
+              <span>D</span><span>S</span><span>T</span><span>Q</span>
+              <span>Q</span><span>S</span><span>S</span>
+            </div>
+            <div class="cal-grade" id="cal-dias"></div>
+
+            <div class="cal-legenda">
+              <span><i></i> dia de aula</span>
+              <span><i class="cheio"></i> chamada registrada</span>
+            </div>
+          </section>
+
+          <!-- chamada do dia -->
+          <section class="chamada" aria-label="Chamada do dia">
+            <span class="chamada__rotulo">CHAMADA</span>
+            <h2 class="chamada__data" id="chamada-data">Selecione um dia</h2>
+
+            <div id="chamada-corpo">
+              <p class="chamada__aviso" id="chamada-aviso" hidden>
+                Esta aula ainda não aconteceu — a chamada fica bloqueada.
+              </p>
+              <ul class="chamada__lista" id="lista"></ul>
+
+              <div class="chamada__rodape">
+                <div>
+                  <p class="chamada__resumo" id="resumo"></p>
+                  <button class="btn-link" type="button" id="todos-presentes">
+                    Marcar todos como presentes
+                  </button>
+                </div>
+                <button class="btn-dark btn-auto" type="button" id="salvar">
+                  SALVAR CHAMADA
+                </button>
+              </div>
+            </div>
+            <p class="chamada__vazio" id="chamada-vazio" hidden>
+              Não há aulas neste mês para esta turma.
+            </p>
+            <p class="chamada__status" id="status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="util.js"></script>
+    <script>
+      const grade = document.getElementById("cal-dias");
+      const tituloMes = document.getElementById("mes-titulo");
+      const tituloDia = document.getElementById("chamada-data");
+      const corpo = document.getElementById("chamada-corpo");
+      const vazio = document.getElementById("chamada-vazio");
+      const aviso = document.getElementById("chamada-aviso");
+      const lista = document.getElementById("lista");
+      const resumo = document.getElementById("resumo");
+      const status = document.getElementById("status");
+      const btnSalvar = document.getElementById("salvar");
+      const btnTodos = document.getElementById("todos-presentes");
+
+      (async () => {
+        if (!exigirPerfil("professor")) return;
+        const id = idDaUrl();
+        if (!id) return (location.href = "professor.html");
+
+        let turma, alunos, registradas;
+        try {
+          const dados = await api("GET", `/api/professor/turmas/${id}/alunos`);
+          turma = dados.turma;
+          alunos = dados.alunos; // { matricula, nome, ... }
+          registradas = new Set(await api("GET", `/api/professor/turmas/${id}/presenca`));
+        } catch (e) {
+          tituloDia.textContent = "Erro";
+          status.textContent = e.message;
+          return;
+        }
+
+        document.title = `Presença · ${turma.nome} · My Nassau Academy`;
+        document.getElementById("titulo").textContent = turma.nome;
+        document.getElementById("subtitulo").textContent =
+          `Turma  ·  ${alunos.length} alunos`;
+        document.getElementById("aba-notas").href = `turma.html?d=${id}`;
+        document.getElementById("aba-presenca").href = `presenca.html?d=${id}`;
+        document.getElementById("aba-alunos").href = `alunos.html?d=${id}`;
+
+        const ehDiaDeAula = (d) => turma.diasDeAula.includes(d.getDay());
+        const hoje = new Date();
+        const hojeISO = paraISO(hoje);
+        let mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+        // abre no último dia de aula até hoje
+        function diaInicial() {
+          const d = new Date(hoje);
+          for (let i = 0; i < 31; i++) {
+            if (ehDiaDeAula(d)) return paraISO(d);
+            d.setDate(d.getDate() - 1);
+          }
+          return null;
+        }
+        let selecionado = diaInicial();
+        let mapa = {}; // matrícula -> presente (true/false) do dia aberto
+        let pedido = 0; // evita misturar respostas se clicar rápido em vários dias
+
+        // ---------- calendário ----------
+        function desenharCalendario() {
+          const ano = mes.getFullYear();
+          const m = mes.getMonth();
+          tituloMes.textContent = `${MESES[m]} ${ano}`;
+
+          const vazios = mes.getDay();
+          const total = new Date(ano, m + 1, 0).getDate();
+          let html = '<span class="dia dia--vazio"></span>'.repeat(vazios);
+
+          for (let dia = 1; dia <= total; dia++) {
+            const d = new Date(ano, m, dia);
+            const iso = paraISO(d);
+            const classes = ["dia"];
+            if (iso === hojeISO) classes.push("dia--hoje");
+
+            if (ehDiaDeAula(d)) {
+              const registrada = registradas.has(iso);
+              classes.push("dia--aula");
+              if (registrada) classes.push("dia--registrada");
+              if (iso === selecionado) classes.push("dia--sel");
+              html += `<button type="button" class="${classes.join(" ")}" data-dia="${iso}" aria-pressed="${iso === selecionado}" aria-label="${dia} de ${MESES[m]}${registrada ? ", chamada registrada" : ", aula"}">${dia}</button>`;
+            } else {
+              html += `<span class="${classes.join(" ")}">${dia}</span>`;
+            }
+          }
+          grade.innerHTML = html;
+        }
+
+        // ---------- chamada ----------
+        function atualizarResumo() {
+          const presentes = Object.values(mapa).filter(Boolean).length;
+          const faltas = alunos.length - presentes;
+          resumo.textContent = `${presentes} presentes · ${faltas} ${faltas === 1 ? "falta" : "faltas"}`;
+        }
+
+        function desenharLista(futuro, lancados) {
+          lista.innerHTML = lancados
+            .map((a) => {
+              const presente = mapa[a.matricula];
+              return `
+                <li class="aluno-linha" data-m="${esc(a.matricula)}">
+                  <span>
+                    <span class="aluno-nome">${esc(a.nome)}</span>
+                    <span class="aluno-mat">Matrícula ${esc(a.matricula)}</span>
+                  </span>
+                  <span class="seg" role="group" aria-label="Presença de ${esc(a.nome)}">
+                    <button type="button" class="seg__btn seg__btn--presente" data-v="1" aria-pressed="${presente}" ${futuro ? "disabled" : ""}>PRESENTE</button>
+                    <button type="button" class="seg__btn seg__btn--falta" data-v="0" aria-pressed="${!presente}" ${futuro ? "disabled" : ""}>FALTA</button>
+                  </span>
+                </li>`;
+            })
+            .join("");
+          atualizarResumo();
+        }
+
+        async function desenharChamada() {
+          status.textContent = "";
+          if (!selecionado) {
+            tituloDia.textContent = "Sem aulas";
+            corpo.hidden = true;
+            vazio.hidden = false;
+            return;
+          }
+          corpo.hidden = false;
+          vazio.hidden = true;
+
+          const d = deISO(selecionado);
+          const futuro = selecionado > hojeISO;
+          tituloDia.textContent = `${SEMANA[d.getDay()]}, ${dataBR(selecionado)}`;
+          aviso.hidden = !futuro;
+          btnSalvar.disabled = futuro;
+          btnTodos.disabled = futuro;
+
+          const meuPedido = ++pedido;
+          if (futuro) {
+            // aula que ainda não aconteceu: só mostra a lista, bloqueada
+            alunos.forEach((a) => (mapa[a.matricula] = true));
+            desenharLista(true, alunos);
+            return;
+          }
+          try {
+            const r = await api("GET", `/api/professor/turmas/${id}/presenca/${selecionado}`);
+            if (meuPedido !== pedido) return; // já clicou em outro dia
+            mapa = {};
+            r.alunos.forEach((a) => (mapa[a.matricula] = a.presente));
+            desenharLista(false, r.alunos);
+          } catch (e) {
+            if (meuPedido === pedido) status.textContent = e.message;
+          }
+        }
+
+        // ---------- eventos ----------
+        grade.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-dia]");
+          if (!btn) return;
+          selecionado = btn.dataset.dia;
+          desenharCalendario();
+          desenharChamada();
+        });
+
+        document.getElementById("mes-anterior").addEventListener("click", () => {
+          mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1);
+          desenharCalendario();
+        });
+        document.getElementById("mes-proximo").addEventListener("click", () => {
+          mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1);
+          desenharCalendario();
+        });
+
+        lista.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg__btn");
+          if (!btn || btn.disabled) return;
+          const linha = btn.closest("li");
+          const presente = btn.dataset.v === "1";
+          mapa[linha.dataset.m] = presente;
+          linha.querySelector(".seg__btn--presente").setAttribute("aria-pressed", presente);
+          linha.querySelector(".seg__btn--falta").setAttribute("aria-pressed", !presente);
+          atualizarResumo();
+          status.textContent = "Chamada alterada, ainda não salva.";
+        });
+
+        btnTodos.addEventListener("click", () => {
+          Object.keys(mapa).forEach((m) => (mapa[m] = true));
+          lista.querySelectorAll("li").forEach((li) => {
+            li.querySelector(".seg__btn--presente").setAttribute("aria-pressed", "true");
+            li.querySelector(".seg__btn--falta").setAttribute("aria-pressed", "false");
+          });
+          atualizarResumo();
+          status.textContent = "Chamada alterada, ainda não salva.";
+        });
+
+        btnSalvar.addEventListener("click", async () => {
+          btnSalvar.disabled = true;
+          try {
+            await api("PUT", `/api/professor/turmas/${id}/presenca/${selecionado}`, mapa);
+            registradas.add(selecionado);
+            status.textContent = `Chamada de ${dataBR(selecionado)} salva no banco de dados.`;
+            desenharCalendario();
+          } catch (e) {
+            status.textContent = e.message;
+          } finally {
+            btnSalvar.disabled = false;
+          }
+        });
+
+        desenharCalendario();
+        desenharChamada();
+      })();
+    </script>
+  </body>
+</html>

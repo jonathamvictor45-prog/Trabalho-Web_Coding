@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alunos e notas · My Nassau Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="painel.css" />
+    <link rel="stylesheet" href="professor.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Professor · Alunos e notas -->
+    <div class="screen page">
+      <header class="topbar">
+        <div class="topbar__logo">
+          <img src="brasao.svg" alt="Brasão da My Nassau Academy" />
+          <span class="brand-title">MY NASSAU ACADEMY</span>
+        </div>
+        <div class="topbar__user">
+          <span class="user">
+            <span class="user__avatar">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="user__nome" data-professor>Nome do Professor</span>
+          </span>
+          <a class="sair" href="index.html">
+            SAIR
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <a class="crumb" href="professor.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        Voltar às turmas
+      </a>
+
+      <main id="conteudo" class="painel painel--compacto">
+        <div class="heading">
+          <h1 id="titulo">Disciplina</h1>
+          <svg
+            class="ornament"
+            width="200"
+            height="10"
+            viewBox="0 0 200 10"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 5H86M114 5H200"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+            <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor" />
+          </svg>
+          <p id="subtitulo">Turma</p>
+        </div>
+
+        <nav class="abas" aria-label="Seções da turma">
+          <a class="aba aba--ativa" href="turma.html" id="aba-notas" aria-current="page">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+            NOTAS
+          </a>
+          <a class="aba" href="presenca.html" id="aba-presenca">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2v4" />
+              <path d="M16 2v4" />
+              <rect width="18" height="18" x="3" y="4" rx="2" />
+              <path d="M3 10h18" />
+            </svg>
+            PRESENÇA
+          </a>
+          <a class="aba" href="alunos.html" id="aba-alunos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            ALUNOS
+          </a>
+        </nav>
+
+        <section class="grade-card" aria-label="Notas dos alunos">
+          <div class="grade-topo">
+            <label class="busca">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="busca"
+                type="search"
+                placeholder="Buscar aluno"
+                autocomplete="off"
+                aria-label="Buscar aluno por nome ou matrícula"
+              />
+            </label>
+            <p>Notas de 0 a 10 · deixe em branco se ainda não lançou</p>
+          </div>
+
+          <div class="grade-rolagem">
+            <table class="tabela tabela--grade">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 34%">ALUNO</th>
+                  <th scope="col" class="centro">AV1</th>
+                  <th scope="col" class="centro">AV2</th>
+                  <th scope="col" class="centro">TRABALHO</th>
+                  <th scope="col" class="centro">MÉDIA</th>
+                  <th scope="col" class="centro">FALTAS</th>
+                </tr>
+              </thead>
+              <tbody id="linhas"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="acoes">
+          <p class="acoes__dica" id="dica" role="status" aria-live="polite"></p>
+          <button class="btn-cream btn-sm" type="button" id="salvar">
+            SALVAR ALTERAÇÕES
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="util.js"></script>
+    <script>
+      const linhas = document.getElementById("linhas");
+      const dica = document.getElementById("dica");
+
+      function mensagem(texto, tipo) {
+        dica.className = "acoes__dica" + (tipo ? " acoes__dica--" + tipo : "");
+        dica.textContent = texto;
+      }
+
+      (async () => {
+        if (!exigirPerfil("professor")) return;
+        const id = idDaUrl();
+        if (!id) return (location.href = "professor.html");
+
+        let dados;
+        try {
+          dados = await api("GET", `/api/professor/turmas/${id}/alunos`);
+        } catch (e) {
+          mensagem(e.message, "erro");
+          return;
+        }
+        const { turma, alunos } = dados;
+
+        document.title = `Alunos e notas · ${turma.nome} · My Nassau Academy`;
+        document.getElementById("titulo").textContent = turma.nome;
+        document.getElementById("subtitulo").textContent =
+          `Turma  ·  ${alunos.length} alunos`;
+        document.getElementById("aba-notas").href = `turma.html?d=${id}`;
+        document.getElementById("aba-presenca").href = `presenca.html?d=${id}`;
+        document.getElementById("aba-alunos").href = `alunos.html?d=${id}`;
+
+        mensagem(
+          `Média pelos pesos: AV1 (${PESOS.av1}) · AV2 (${PESOS.av2}) · Trabalho (${PESOS.trabalho}). Em branco não entra na média.`,
+        );
+
+        const campo = (a, chave, rotulo) => `
+          <td class="centro">
+            <input
+              class="nota-input"
+              inputmode="decimal"
+              autocomplete="off"
+              data-m="${esc(a.matricula)}"
+              data-k="${chave}"
+              aria-label="${rotulo} de ${esc(a.nome)}"
+              value="${typeof a.notas[chave] === "number" ? fmtNota(a.notas[chave]) : ""}"
+            />
+          </td>`;
+
+        linhas.innerHTML = alunos
+          .map((a) => {
+            const media = mediaDe(a.notas);
+            return `
+              <tr data-nome="${esc((a.nome + " " + a.matricula).toLowerCase())}">
+                <td>
+                  <span class="aluno-nome">${esc(a.nome)}</span>
+                  <span class="aluno-mat">Matrícula ${esc(a.matricula)}</span>
+                </td>
+                ${campo(a, "av1", "AV1")}
+                ${campo(a, "av2", "AV2")}
+                ${campo(a, "trabalho", "Trabalho")}
+                <td class="centro"><span class="media-valor ${media !== null && media < 6 ? "nota--baixa" : ""}" data-media>${fmtNota(media)}</span></td>
+                <td class="centro"><span class="${a.faltas >= turma.limiteFaltas * 0.75 ? "faltas--alerta" : ""}" title="Limite: ${turma.limiteFaltas}">${a.faltas}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        // ---------- recalcula a média enquanto digita ----------
+        linhas.addEventListener("input", (e) => {
+          if (!e.target.matches(".nota-input")) return;
+          const linha = e.target.closest("tr");
+          const valores = {};
+          linha.querySelectorAll(".nota-input").forEach((inp) => {
+            const r = lerNota(inp.value);
+            inp.setAttribute("aria-invalid", r.ok ? "false" : "true");
+            if (r.ok) valores[inp.dataset.k] = r.valor;
+          });
+          const media = mediaDe(valores);
+          const celula = linha.querySelector("[data-media]");
+          celula.textContent = fmtNota(media);
+          celula.classList.toggle("nota--baixa", media !== null && media < 6);
+          mensagem("Alterações ainda não salvas.");
+        });
+
+        // ---------- busca ----------
+        document.getElementById("busca").addEventListener("input", (e) => {
+          const q = e.target.value.trim().toLowerCase();
+          linhas.querySelectorAll("tr").forEach((tr) => {
+            tr.hidden = q !== "" && !tr.dataset.nome.includes(q);
+          });
+        });
+
+        // ---------- salvar (vai para o banco) ----------
+        const botao = document.getElementById("salvar");
+        botao.addEventListener("click", async () => {
+          const porAluno = {};
+          let primeiroErro = null;
+
+          linhas.querySelectorAll(".nota-input").forEach((inp) => {
+            const r = lerNota(inp.value);
+            inp.setAttribute("aria-invalid", r.ok ? "false" : "true");
+            if (!r.ok) {
+              primeiroErro = primeiroErro || inp;
+              return;
+            }
+            const m = inp.dataset.m;
+            porAluno[m] = porAluno[m] || {};
+            porAluno[m][inp.dataset.k] = r.valor;
+          });
+
+          if (primeiroErro) {
+            mensagem("Erro: há notas inválidas na tabela. Use valores de 0 a 10.", "erro");
+            primeiroErro.focus();
+            return;
+          }
+
+          botao.disabled = true;
+          try {
+            await api("PUT", `/api/professor/turmas/${id}/notas`, porAluno);
+            mensagem("Notas salvas no banco de dados.", "ok");
+          } catch (e) {
+            mensagem(e.message, "erro");
+          } finally {
+            botao.disabled = false;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

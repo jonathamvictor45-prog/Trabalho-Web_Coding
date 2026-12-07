@@ -1,0 +1,13 @@
+MY NASSAU ACADEMY - como rodar
+================================
+1. Instale o PostgreSQL (postgresql.org/download/windows). Anote a senha do usuario "postgres" e deixe a porta 5432.
+2. Instale o Python (python.org), marcando "Add Python to PATH".
+3. De dois cliques no iniciar.bat.
+4. Na primeira vez ele pede a senha do PostgreSQL (nada aparece ao digitar - e normal).
+5. O site abre em http://127.0.0.1:5000
+
+Logins de teste (senha 123456 para todos):
+  Aluno:     matriculas 2026001 ate 2026015
+  Professor: usuarios prof1 ate prof5
+
+Para recriar os dados falsos: apague backend\.banco_ok e rode o iniciar.bat de novo.

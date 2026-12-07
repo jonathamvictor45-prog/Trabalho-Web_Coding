@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolha seu perfil · My Nassau Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <!-- Tela 2 · Aluno ou professor -->
+  <div class="screen profile">
+    <header class="header">
+      <img src="brasao.svg" alt="Brasão da My Nassau Academy">
+      <span class="brand-title">MY NASSAU ACADEMY</span>
+    </header>
+
+    <main id="conteudo" class="profile__body">
+      <div class="heading">
+        <h1>Como você deseja acessar?</h1>
+        <svg class="ornament" width="200" height="10" viewBox="0 0 200 10" fill="none" aria-hidden="true">
+          <path d="M0 5H86M114 5H200" stroke="currentColor" stroke-width="1"/>
+          <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor"/>
+        </svg>
+        <p>Escolha o seu perfil para continuar para o login.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="login.html?perfil=aluno">
+          <span class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </span>
+          <h2>Sou aluno</h2>
+          <p>Consulte suas faltas, notas e o andamento de cada disciplina.</p>
+          <hr>
+          <span class="card__cta">CONTINUAR
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="card" href="login.html?perfil=professor">
+          <span class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>
+            </svg>
+          </span>
+          <h2>Sou professor</h2>
+          <p>Lance notas, registre presenças e acompanhe as suas turmas.</p>
+          <hr>
+          <span class="card__cta">CONTINUAR
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <a class="back-link" href="index.html">&larr;  Voltar ao início</a>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notas · My Nassau Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="painel.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Tela 6 · Notas -->
+    <div class="screen page">
+      <header class="topbar">
+        <div class="topbar__logo">
+          <img src="brasao.svg" alt="Brasão da My Nassau Academy" />
+          <span class="brand-title">MY NASSAU ACADEMY</span>
+        </div>
+        <div class="topbar__user">
+          <span class="user">
+            <span class="user__avatar">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="user__nome" data-aluno>Nome do Aluno</span>
+          </span>
+          <a class="sair" href="index.html">
+            SAIR
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <a class="crumb" id="voltar" href="disciplina.html">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        <span id="voltar-texto">Voltar</span>
+      </a>
+
+      <main id="conteudo" class="painel painel--compacto">
+        <div class="heading">
+          <h1>Notas</h1>
+          <svg
+            class="ornament"
+            width="200"
+            height="10"
+            viewBox="0 0 200 10"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 5H86M114 5H200"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+            <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor" />
+          </svg>
+          <p id="subtitulo">Disciplina · Professor</p>
+        </div>
+
+        <div class="tabela-card">
+          <table class="tabela tabela--total">
+            <thead>
+              <tr>
+                <th scope="col">AVALIAÇÃO</th>
+                <th scope="col" class="num">PESO</th>
+                <th scope="col" class="num">NOTA</th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Média final</td>
+                <td class="num" id="media">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="util.js"></script>
+    <script>
+      const NOMES = { av1: "AV1 — Prova", av2: "AV2 — Prova", trabalho: "Trabalho" };
+
+      (async () => {
+        if (!exigirPerfil("aluno")) return;
+        const id = idDaUrl();
+        if (!id) return (location.href = "dashboard.html");
+        document.getElementById("voltar").href = `disciplina.html?d=${id}`;
+        try {
+          const d = await api("GET", `/api/aluno/disciplinas/${id}`);
+          document.title = `Notas · ${d.nome} · My Nassau Academy`;
+          document.getElementById("voltar-texto").textContent = `Voltar para ${d.nome}`;
+          document.getElementById("subtitulo").textContent = `${d.nome}  ·  ${d.professor}`;
+
+          document.getElementById("linhas").innerHTML = Object.keys(NOMES)
+            .map(
+              (k) => `
+                <tr>
+                  <td>${NOMES[k]}</td>
+                  <td class="num">${d.pesos[k]}</td>
+                  <td class="num">${fmtNota(d.notas[k])}</td>
+                </tr>`,
+            )
+            .join("");
+          document.getElementById("media").textContent = fmtNota(d.media);
+        } catch (e) {
+          document.getElementById("subtitulo").textContent = e.message;
+        }
+      })();
+    </script>
+  </body>
+</html>

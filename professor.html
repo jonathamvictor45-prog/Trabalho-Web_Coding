@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minhas turmas · My Nassau Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="painel.css" />
+    <link rel="stylesheet" href="professor.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Professor · Minhas turmas -->
+    <div class="screen page">
+      <header class="topbar">
+        <div class="topbar__logo">
+          <img src="brasao.svg" alt="Brasão da My Nassau Academy" />
+          <span class="brand-title">MY NASSAU ACADEMY</span>
+        </div>
+        <div class="topbar__user">
+          <span class="user">
+            <span class="user__avatar">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="user__nome" data-professor>Nome do Professor</span>
+          </span>
+          <a class="sair" href="index.html">
+            SAIR
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <main id="conteudo" class="painel">
+        <div class="heading">
+          <h1>Minhas turmas</h1>
+          <svg
+            class="ornament"
+            width="200"
+            height="10"
+            viewBox="0 0 200 10"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 5H86M114 5H200"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+            <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor" />
+          </svg>
+          <p>Selecione uma disciplina para lançar notas e presenças.</p>
+        </div>
+
+        <!-- os cards são criados a partir da API (banco de dados) -->
+        <div class="turmas" id="turmas"></div>
+      </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="util.js"></script>
+    <script>
+      const ICONE_QUADRO =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>';
+      const ICONE_SETA =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+      // próxima aula a partir de hoje, olhando os dias da semana da turma
+      function proximaAula(diasDeAula) {
+        const d = new Date();
+        for (let i = 0; i < 14; i++) {
+          if (diasDeAula.includes(d.getDay())) return paraISO(d);
+          d.setDate(d.getDate() + 1);
+        }
+        return null;
+      }
+
+      (async () => {
+        if (!exigirPerfil("professor")) return;
+        const caixa = document.getElementById("turmas");
+        try {
+          const turmas = await api("GET", "/api/professor/turmas");
+          caixa.innerHTML = turmas
+            .map((t) => {
+              const prox = proximaAula(t.diasDeAula);
+              return `
+                <a class="card" href="turma.html?d=${t.id}">
+                  <span class="card__icon">${ICONE_QUADRO}</span>
+                  <h2>${esc(t.nome)}</h2>
+                  <div class="card__stats">
+                    <div class="mini">
+                      <span class="mini__label">ALUNOS</span>
+                      <span class="mini__valor">${t.qtdAlunos}</span>
+                    </div>
+                    <div class="mini">
+                      <span class="mini__label">PRÓXIMA AULA</span>
+                      <span class="mini__valor">${prox ? dataBR(prox) : "—"}</span>
+                    </div>
+                  </div>
+                  <hr />
+                  <span class="card__cta">ABRIR TURMA ${ICONE_SETA}</span>
+                </a>`;
+            })
+            .join("");
+        } catch (e) {
+          caixa.innerHTML = `<p class="aviso-erro">${esc(e.message)}</p>`;
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+backend/config.py
+backend/.banco_ok
+backend/_banco_ok
+.env

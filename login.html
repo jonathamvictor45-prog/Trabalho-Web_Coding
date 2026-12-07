@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login · My Nassau Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Tela 3 · Login -->
+    <div class="login">
+      <aside class="login__brand">
+        <img src="brasao.svg" alt="Brasão da My Nassau Academy" />
+        <h2 class="brand-title">MY NASSAU ACADEMY</h2>
+        <svg
+          class="ornament"
+          width="200"
+          height="10"
+          viewBox="0 0 200 10"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 5H86M114 5H200" stroke="currentColor" stroke-width="1" />
+          <path d="M100 0L105 5L100 10L95 5Z" fill="currentColor" />
+        </svg>
+        <p class="tagline">Suas faltas e notas, sempre à mão.</p>
+        <p class="footer">© 2026 My Nassau Academy</p>
+      </aside>
+
+      <main id="conteudo" class="login__panel">
+        <form class="form" id="login-form" novalidate>
+          <a class="back-link" href="perfil.html">&larr; Voltar</a>
+
+          <span class="badge">
+            <svg
+              data-perfil="aluno"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+            <svg
+              data-perfil="professor"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              hidden
+            >
+              <path d="M2 3h20" />
+              <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+              <path d="m7 21 5-5 5 5" />
+            </svg>
+            <span id="badge-text">ACESSO DO ALUNO</span>
+          </span>
+
+          <div class="form__heading">
+            <h1>Bem-vindo de volta</h1>
+            <p>Entre com sua matrícula e senha para continuar.</p>
+          </div>
+
+          <div class="field">
+            <label for="usuario">Matrícula ou usuário</label>
+            <div class="input">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input
+                id="usuario"
+                name="usuario"
+                type="text"
+                placeholder="Digite sua matrícula"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="senha">Senha</label>
+            <div class="input">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input
+                id="senha"
+                name="senha"
+                type="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <button class="btn-dark" type="submit">ENTRAR</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+      // O card escolhido na tela anterior chega por ?perfil=aluno|professor
+      const perfil =
+        new URLSearchParams(location.search).get("perfil") === "professor"
+          ? "professor"
+          : "aluno";
+      document.getElementById("badge-text").textContent =
+        perfil === "professor" ? "ACESSO DO PROFESSOR" : "ACESSO DO ALUNO";
+      document.querySelectorAll(".badge svg[data-perfil]").forEach((svg) => {
+        svg.toggleAttribute("hidden", svg.dataset.perfil !== perfil);
+      });
+
+      // professor entra com usuário (ex.: prof1); aluno entra com a matrícula
+      if (perfil === "professor") {
+        document.querySelector('label[for="usuario"]').textContent = "Usuário";
+        document.getElementById("usuario").placeholder = "Digite seu usuário (ex.: prof1)";
+        document.querySelector(".form__heading p").textContent =
+          "Entre com seu usuário e senha para continuar.";
+      }
+
+      const form = document.getElementById("login-form");
+      const status = document.getElementById("status");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!form.usuario.value.trim() || !form.senha.value) {
+          status.textContent = "Preencha o usuário e a senha para continuar.";
+          return;
+        }
+
+        const botao = form.querySelector("button");
+        const tela = document.querySelector(".login");
+
+        status.textContent = "Verificando...";
+        botao.textContent = "ENTRANDO...";
+        botao.classList.add("carregando");
+
+        try {
+          // pergunta para a API (que confere no banco de dados)
+          const r = await api("POST", "/api/login", {
+            perfil,
+            usuario: form.usuario.value.trim(),
+            senha: form.senha.value,
+          });
+          sessao.salvar(r); // guarda o token e o nome de quem entrou
+        } catch (erro) {
+          status.textContent = erro.message;
+          botao.textContent = "ENTRAR";
+          botao.classList.remove("carregando");
+          return;
+        }
+
+        status.textContent = "Preparando seu acesso...";
+        setTimeout(() => {
+          tela.classList.add("saindo");
+          setTimeout(() => {
+            window.location.href =
+              perfil === "professor" ? "professor.html" : "dashboard.html";
+          }, 500);
+        }, 300);
+      });
+    </script>
+  </body>
+</html>

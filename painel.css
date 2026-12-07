@@ -1,0 +1,390 @@
+/* =========================================================
+   My Nassau Academy — páginas do painel
+   (dashboard, disciplina, notas e faltas)
+   Carregue DEPOIS do style.css. Não altera nada dele.
+   ========================================================= */
+
+/* ---------- base da página ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  animation: pagina-entrar 0.5s ease both;
+}
+@keyframes pagina-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- barra do topo ---------- */
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 54px 72px 14px;
+}
+.topbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar__logo img {
+  height: 46px;
+  width: auto;
+}
+.topbar__logo .brand-title {
+  font-size: 19px;
+  letter-spacing: 4px;
+}
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--cream);
+}
+.user__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--champ);
+  border-radius: 50%;
+}
+.user__avatar svg {
+  width: 18px;
+  height: 18px;
+}
+.sair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--cream-muted);
+  transition: color 0.2s ease;
+}
+.sair:hover {
+  color: var(--cream);
+}
+.sair svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- "← Voltar" ---------- */
+.crumb {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 72px 0;
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--cream-muted);
+  transition: color 0.2s ease;
+}
+.crumb:hover {
+  color: var(--cream);
+}
+.crumb svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- área principal ---------- */
+.painel {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  padding: 24px 24px 72px;
+}
+.painel--compacto {
+  gap: 28px;
+  padding-bottom: 56px;
+}
+
+/* ---------- cards das 5 disciplinas ---------- */
+.disciplinas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1256px;
+}
+.disc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 232px;
+  min-height: 320px;
+  padding: 28px 24px 24px;
+  background: var(--parch);
+  border: 1px solid var(--champ);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.disc:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+.disc__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.disc__icon svg {
+  width: 26px;
+  height: 26px;
+}
+.disc h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+.disc hr {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--pline);
+}
+.disc__prof {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+.disc__prof svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.disc__cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.disc__cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+.disc:hover .disc__cta svg {
+  transform: translateX(4px);
+}
+
+/* ---------- resumo de faltas ---------- */
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 880px;
+  max-width: 100%;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 280px;
+  max-width: 100%;
+  padding: 22px 28px;
+  background: var(--parch);
+  border: 1px solid var(--champ);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  color: var(--ink);
+}
+.stat__label {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--ink-muted);
+}
+.stat__valor {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.1;
+}
+.stat__nota {
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* ---------- tabelas (notas e faltas) ---------- */
+.tabela-card {
+  width: 880px;
+  max-width: 100%;
+  padding: 28px 40px;
+  background: var(--parch);
+  border: 1px solid var(--champ);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  overflow-x: auto;
+}
+.painel--compacto .tabela-card {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabela th {
+  padding: 12px 0;
+  text-align: left;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--pline);
+}
+.tabela td {
+  padding: 16px 0;
+  font-size: 19px;
+  border-bottom: 1px solid var(--pline);
+}
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tabela--total tbody tr:last-child td {
+  border-bottom: 1px solid var(--pline);
+}
+.tabela .num {
+  text-align: right;
+}
+.tabela tfoot td {
+  padding: 18px 0 0;
+  border: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* Presente / Falta */
+.situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.situacao::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.situacao--presente::before {
+  background: #4f7a5a;
+}
+.situacao--falta::before {
+  background: #a64b4b;
+}
+
+/* tabela longa (muitas aulas): rola dentro do cartão */
+.tabela-card--rolagem {
+  max-height: 380px;
+  overflow-y: auto;
+}
+.tabela-card--rolagem .tabela th {
+  position: sticky;
+  top: 0;
+  background: var(--parch);
+}
+
+/* mensagem quando a API falha */
+.aviso-erro {
+  margin: 0;
+  font-style: italic;
+  font-size: 19px;
+  color: #e8a5a5;
+  text-align: center;
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 720px) {
+  .topbar {
+    padding: 54px 40px 14px;
+    flex-wrap: wrap;
+  }
+  .topbar__user {
+    margin-left: auto;
+  }
+  .crumb {
+    padding: 8px 40px 0;
+  }
+  .tabela-card {
+    padding: 24px 24px;
+  }
+}
+@media (max-width: 480px) {
+  .topbar {
+    padding: 54px 52px 14px;
+  }
+  .painel {
+    padding-left: 52px;
+    padding-right: 52px;
+  }
+  .topbar__logo .brand-title {
+    font-size: 15px;
+    letter-spacing: 3px;
+  }
+  .user__nome {
+    display: none;
+  }
+  .crumb {
+    padding: 8px 52px 0;
+  }
+  .tabela td {
+    font-size: 17px;
+  }
+}
