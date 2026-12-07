@@ -71,6 +71,4 @@ Manualmente: `cd backend`, `pip install -r requirements.txt`, `python criar_banc
 | Atualizar | `PUT /api/professor/turmas/<id>/alunos/<matrícula>` |
 | Excluir | `DELETE /api/professor/turmas/<id>/alunos/<matrícula>` |
 
-## Histórico de commits
 
-O histórico completo de commits da equipe está na aba **Commits** deste repositório.
